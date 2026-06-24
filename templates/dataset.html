@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title_content %}Dataset - Income Prediction{% endblock title_content %}
+
+{% block header_content %}
+<h1>Adult Income Prediction</h1>
+<p>Leveraging Census Data and Machine Learning to Predict Income Levels</p>
+{% endblock header_content %}
+{% block content %}
+<section class="intro">
+  <h2>Dataset Information</h2>
+  <p>This application uses a simplified version of the Adult Census Income dataset, which is derived from the 1994
+    Census database.</p>
+</section>
+
+<section class="dataset-details">
+  <h3>Dataset Overview</h3>
+  <div class="card">
+    <h4>Source</h4>
+    <p>The Adult dataset is a widely used dataset in machine learning for binary classification tasks.</p>
+  </div>
+
+  <div class="card">
+    <h4>Features Description</h4>
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Description</th>
+          <th>Type</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Age</td>
+          <td>Age of the individual</td>
+          <td>Numerical</td>
+        </tr>
+        <tr>
+          <td>Education</td>
+          <td>Highest education level achieved</td>
+          <td>Categorical</td>
+        </tr>
+        <tr>
+          <td>Occupation</td>
+          <td>Working role or sector</td>
+          <td>Categorical</td>
+        </tr>
+        <tr>
+          <td>Hours per Week</td>
+          <td>Number of work hours per week</td>
+          <td>Numerical</td>
+        </tr>
+        <tr>
+          <td>Gender</td>
+          <td>Gender of the individual</td>
+          <td>Categorical</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h4>Target Variable</h4>
+    <p>The target variable is income, which is binary:</p>
+    <ul>
+      <li><strong>≤50K:</strong> Income less than or equal to $50,000 per year</li>
+      <li><strong>>50K:</strong> Income greater than $50,000 per year</li>
+    </ul>
+  </div>
+</section>
+
+<section class="dataset-examples">
+  <h3>Sample Data Points</h3>
+  <p>Here are some example entries from the dataset:</p>
+
+  <div class="data-example">
+    <p><strong>Example 1:</strong> 25-year-old male with low education, low skilled job, working 40 hours per week →
+      <span class="prediction">&le;50K</span></p>
+    <p><strong>Example 2:</strong> 45-year-old female with high school degree, some skilled job, working 50 hours per
+      week → <span class="prediction">&gt;50K</span></p>
+    <p><strong>Example 3:</strong> 35-year-old male with graduate degree, skilled occupation, working 60 hours per week
+      → <span class="prediction">&gt;50K</span></p>
+  </div>
+</section>
+{% endblock content %}

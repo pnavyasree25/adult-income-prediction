@@ -1,0 +1,148 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    <title>{% block title_content %}Income Prediction{% endblock title_content %}</title>
+    <style>
+        /* Animation for fading out messages */
+        @keyframes fadeOut {
+            0% {
+                opacity: 1;
+            }
+
+            75% {
+                opacity: 1;
+            }
+
+            /* Stay visible for 75% of the animation time */
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .message {
+            animation: fadeOut 5s forwards;
+            /* 5 second animation that keeps the final state */
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer circle representing data or model -->
+            <circle cx="12" cy="12" r="10" stroke="white" stroke-width="1.5" opacity="0.7" />
+
+            <!-- Graph lines showing upward trend -->
+            <path d="M4 17L8 13L12 14L16 10L20 8" stroke="white" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+
+            <!-- Dollar symbol in the center -->
+            <path d="M12 7V17" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+            <path
+                d="M9 10C9 8.89543 10.3431 8 12 8C13.6569 8 15 8.89543 15 10C15 11.1046 13.6569 12 12 12C10.3431 12 9 12.8954 9 14C9 15.1046 10.3431 16 12 16C13.6569 16 15 15.1046 15 14"
+                stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <!-- Small data points on the graph -->
+            <circle cx="8" cy="13" r="0.5" fill="white" />
+            <circle cx="12" cy="14" r="0.5" fill="white" />
+            <circle cx="16" cy="10" r="0.5" fill="white" />
+
+            <!-- Small circuit/connection lines to represent ML -->
+            <path d="M6 6L7 7" stroke="white" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+            <path d="M17 17L18 18" stroke="white" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+            <path d="M18 6L17 7" stroke="white" stroke-width="1" stroke-linecap="round" opacity="0.7" />
+        </svg>
+        <div class="text-container">
+            {% block header_content %}
+            <h1>Adult Income Prediction</h1>
+            <p>Leveraging Census Data and Machine Learning to Predict Income Levels</p>
+            {% endblock header_content %}
+        </div>
+    </header>
+    <nav>
+        <a href="{% url 'home_page' %}">Home</a>
+        <a href="{% url 'model_page' %}">Model</a>
+        <a href="{% url 'predict_page' %}">Predict</a>
+        <a href="{% url 'dataset_page' %}">Dataset</a>
+        <a href="{% url 'about_page' %}">About</a>
+        <a href="{% url 'contact_page' %}">Contact</a>
+    </nav>
+    <div class="container">
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}
+
+        {% endblock content %}
+    </div>
+    <footer id="contact">
+        <p>Contact us at <a href="mailto:info@incomepredictor.com">info@incomepredictor.com</a></p>
+        <p>&copy; 2025 Adult Income Prediction. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="{% url 'about_page' %}">About</a> |
+            <a href="{% url 'contact_page' %}">Contact</a> |
+            <a href="{% url 'model_page' %}">Model Info</a> |
+            <a href="{% url 'dataset_page' %}">Dataset</a>
+        </div>
+    </footer>
+    <script>
+        // Function to handle message disappearance
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get all message elements
+            const messages = document.querySelectorAll('.message');
+
+            // Set a timeout to remove each message after animation completes
+            messages.forEach(function (message) {
+                setTimeout(function () {
+                    // Start removal with a fade out effect
+                    message.style.opacity = '0';
+                    message.style.transition = 'opacity 0.5s ease';
+
+                    // Remove the element completely after transition
+                    setTimeout(function () {
+                        if (message.parentNode) {
+                            message.parentNode.removeChild(message);
+
+                            // Check if messages container is empty and remove it too
+                            const messagesContainer = document.querySelector('.messages');
+                            if (messagesContainer && messagesContainer.children.length === 0) {
+                                messagesContainer.parentNode.removeChild(messagesContainer);
+                            }
+                        }
+                    }, 500); // wait for the transition to complete
+                }, 4500); // slightly less than the animation time to start the transition
+            });
+
+            // Highlight current page in navigation
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('nav a');
+
+            navLinks.forEach(link => {
+                const linkPath = link.getAttribute('href');
+                // Remove trailing slash for comparison
+                const normalizedCurrentPath = currentPath.endsWith('/') ? currentPath : currentPath + '/';
+                const normalizedLinkPath = linkPath.endsWith('/') ? linkPath : linkPath + '/';
+
+                if (normalizedCurrentPath === normalizedLinkPath ||
+                    (normalizedCurrentPath === '/' && normalizedLinkPath === '/')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

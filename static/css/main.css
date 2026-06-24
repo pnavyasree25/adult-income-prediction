@@ -1,0 +1,468 @@
+/* 
+ * Main CSS File for Adult Income Prediction Project
+ * This file contains all styles merged from style.css and main.css
+ * Colors: Header #2E86C1, Navigation/Footer #1B4F72
+ */
+
+/* Reset box-sizing for all elements */
+*,
+*:before,
+*:after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+  width: 100%;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+header {
+  background-color: #2e86c1;
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+header svg {
+  width: 80px;
+  height: 80px;
+  margin-right: 20px;
+}
+
+header .text-container {
+  text-align: left;
+}
+
+header .text-container h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+header .text-container p {
+  font-size: 20px;
+  opacity: 0.8;
+  margin: 5px 0 0 0;
+  line-height: 1.4;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  background-color: #1b4f72;
+  width: 100%;
+}
+
+nav a {
+  color: white;
+  padding: 14px 20px;
+  text-decoration: none;
+  text-align: center;
+}
+
+nav a:hover {
+  background-color: #ddd;
+  color: black;
+}
+
+nav a.active {
+  background-color: #ddd;
+  color: black;
+}
+.container {
+  padding: 20px;
+  flex: 1; /* This makes the container take up all available space */
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+.intro {
+  text-align: center;
+}
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
+.feature {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 10px;
+  padding: 20px;
+  flex: 1 1 300px;
+  text-align: center;
+}
+.form-section {
+  background-color: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 600px;
+  margin: 40px auto;
+}
+.form-section h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+form label {
+  display: block;
+  margin-top: 10px;
+}
+form input,
+form select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  box-sizing: border-box;
+}
+form button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background-color: #2e86c1;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+form button:hover {
+  background-color: #1a5276;
+}
+footer {
+  background-color: #1b4f72;
+  color: white;
+  text-align: center;
+  padding: 20px 10px; /* Enhanced padding */
+  margin-top: 50px; /* Add space between content and footer */
+  width: 100%;
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Add shadow for enhanced look */
+  overflow-x: hidden;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+footer a {
+  color: #8cd3ff;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* Copyright text styling */
+footer p:nth-child(2) {
+  font-size: 0.9em;
+  opacity: 0.8;
+  margin-top: 10px;
+}
+
+/* Footer links styling */
+.footer-links {
+  margin-top: 15px;
+  font-size: 0.9em;
+}
+
+.footer-links a {
+  margin: 0 5px;
+}
+
+/* Message styles */
+.messages {
+  margin: 20px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  text-align: center;
+  position: relative; /* For the close button positioning */
+}
+
+/* Close button styles */
+.close-btn {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: bold;
+  opacity: 0.7;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+.message.success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.message.warning {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+.message.info {
+  background-color: #d1ecf1;
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+/* Prediction result styles */
+.prediction-result {
+  margin-top: 30px;
+  text-align: center;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.prediction-result.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.prediction-result.error {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Model and Dataset page styles */
+.model-details,
+.dataset-details,
+.model-usage,
+.dataset-examples {
+  margin: 30px 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+.card {
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  margin: 15px 0;
+  padding: 20px;
+  width: 100%;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.card h4 {
+  color: #2e86c1;
+  margin-top: 0;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 10px;
+}
+
+.feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  overflow-x: auto;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .feature-table {
+    display: table;
+  }
+}
+
+.feature-table th,
+.feature-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+  word-break: break-word;
+}
+
+.feature-table th {
+  background-color: #f2f2f2;
+  color: #333;
+}
+
+.feature-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.data-example {
+  background-color: #f8f9fa;
+  border-left: 4px solid #2e86c1;
+  padding: 15px;
+  margin: 15px 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.prediction {
+  font-weight: bold;
+}
+
+.prediction:contains("≤50K") {
+  color: #6c757d;
+}
+
+.prediction:contains(">50K") {
+  color: #28a745;
+}
+
+.input-summary {
+  text-align: left;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px dashed #ccc;
+}
+
+.input-summary ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.input-summary li {
+  margin: 5px 0;
+  padding: 3px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  header svg {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+
+  header .text-container {
+    text-align: center;
+  }
+
+  header .text-container h1 {
+    font-size: 24px;
+  }
+
+  header .text-container p {
+    font-size: 18px;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    padding: 12px 15px;
+    font-size: 0.9em;
+  }
+
+  .features {
+    flex-direction: column;
+  }
+
+  .feature {
+    margin: 10px 0;
+  }
+
+  .form-section {
+    padding: 15px;
+    width: 95%;
+  }
+
+  footer {
+    padding: 15px 10px;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer-links a {
+    margin: 5px 0;
+  }
+
+  .container {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
+
+/* Extra small device adjustments */
+@media (max-width: 480px) {
+  header {
+    padding: 10px;
+  }
+
+  header .text-container h1 {
+    font-size: 20px;
+  }
+
+  header .text-container p {
+    font-size: 16px;
+  }
+
+  nav a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .container {
+    padding: 15px;
+  }
+}
+
+/* Sticky footer for short pages */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.container {
+  flex: 1 0 auto;
+}
+footer {
+  flex-shrink: 0;
+}

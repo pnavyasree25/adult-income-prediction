@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title_content %}Home - Income Prediction{% endblock title_content %}
+
+{% block header_content %}
+<h1>Adult Income Prediction</h1>
+<p>Leveraging Census Data and Machine Learning to Predict Income Levels</p>
+{% endblock header_content %}
+{% block content %}
+
+<section class="intro" id="home">
+    <h2>Welcome to the Income Prediction Portal</h2>
+    <p>
+        This platform uses census data and machine learning algorithms to predict
+        whether an individual's income exceeds $50K annually.
+    </p>
+</section>
+
+<section class="features" id="features">
+    <div class="feature">
+        <h3>Data-Driven Insights</h3>
+        <p>Analyze key demographic features affecting income prediction.</p>
+    </div>
+    <div class="feature">
+        <h3>ML Model Integration</h3>
+        <p>Trained classification models to ensure accurate income predictions.</p>
+    </div>
+    <div class="feature">
+        <h3>User-Friendly Interface</h3>
+        <p>Enter your details and get instant predictions with ease.</p>
+    </div>
+    <div class="feature">
+        <h3>Educational Resources</h3>
+        <p>Learn how the models work and understand the impact of data science.</p>
+    </div>
+</section>
+{% endblock content %}

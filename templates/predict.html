@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title_content %}Predict Income{% endblock title_content %}
+
+{% block header_content %}
+<h1>Adult Income Prediction</h1>
+<p>Using Machine Learning & Census Data</p>
+{% endblock header_content %}
+
+{% block content %}
+<section class="intro">
+  <h2>Welcome to the Income Prediction Portal</h2>
+  <p>Use this tool to predict whether an individual's income exceeds $50K based on their demographics.</p>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Accurate ML Model</h3>
+    <p>Trained on the Adult Census Income dataset with >85% accuracy.</p>
+  </div>
+  <div class="feature">
+    <h3>Privacy Respectful</h3>
+    <p>Your data is used solely for prediction and not stored.</p>
+  </div>
+  <div class="feature">
+    <h3>Fast & Easy</h3>
+    <p>Get instant predictions with just a few inputs.</p>
+  </div>
+</section>
+
+<section class="form-section">
+  <h3>Predict Your Income Category</h3>
+  <form action="{% url 'predict_page' %}" method="POST">
+    {% csrf_token %}
+    <label for="age">Age</label>
+    <input type="number" id="age" name="age" required />
+
+    <label for="education">Education Level</label>
+    <select id="education" name="education">
+      <option value="Bachelors">Bachelors</option>
+      <option value="HS-grad">HS-grad</option>
+      <option value="Masters">Masters</option>
+      <option value="Some-college">Some-college</option>
+      <option value="Assoc-acdm">Associate</option>
+      <option value="11th">11th</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="occupation">Occupation</label>
+    <select id="occupation" name="occupation">
+      <option value="Exec-managerial">Executive</option>
+      <option value="Craft-repair">Craft Repair</option>
+      <option value="Sales">Sales</option>
+      <option value="Prof-specialty">Professional</option>
+      <option value="Other-service">Other Service</option>
+    </select>
+
+    <label for="hours">Hours per Week</label>
+    <input type="number" id="hours" name="hours_per_week" required />
+
+    <label for="gender">Gender</label>
+    <select id="gender" name="gender">
+      <option value="Male">Male</option>
+      <option value="Female">Female</option>
+    </select> <button type="submit">Predict Income</button>
+  </form>
+</section>
+
+{% if result %}
+<div class="prediction-result success">
+  <h3>Prediction Result</h3>
+  <p><strong>Predicted Income Category: {{ result }}</strong></p>
+
+  {% if input_data %}
+  <div class="input-summary">
+    <h4>Based on your inputs:</h4>
+    <ul>
+      <li>Age: {{ input_data.age }}</li>
+      <li>Education: {{ input_data.education }}</li>
+      <li>Occupation: {{ input_data.occupation }}</li>
+      <li>Hours per Week: {{ input_data.hours }}</li>
+      <li>Gender: {{ input_data.gender }}</li>
+    </ul>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if error %}
+<div class="prediction-result error">
+  <h3>Error</h3>
+  <p><strong>{{ error }}</strong></p>
+</div>
+{% endif %}
+{% endblock content %}

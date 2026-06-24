@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title_content %}Model - Income Prediction{% endblock title_content %}
+
+{% block header_content %}
+<h1>Adult Income Prediction</h1>
+<p>Leveraging Census Data and Machine Learning to Predict Income Levels</p>
+{% endblock header_content %}
+{% block content %}
+<section class="intro">
+  <h2>Machine Learning Model Information</h2>
+  <p>This application uses a Logistic Regression model to predict income levels based on demographic attributes.</p>
+</section>
+
+<section class="model-details">
+  <h3>Model Architecture</h3>
+  <div class="card">
+    <h4>Algorithm</h4>
+    <p>Logistic Regression from scikit-learn</p>
+    <p>A statistical model that uses a logistic function to model a binary dependent variable. In our case, predicting
+      whether income is >$50K or ≤$50K.</p>
+  </div>
+
+  <div class="card">
+    <h4>Features Used</h4>
+    <ul>
+      <li><strong>Age:</strong> Numerical value representing the person's age in years</li>
+      <li><strong>Education:</strong> Categorical value representing educational attainment</li>
+      <li><strong>Occupation:</strong> Categorical value representing the person's job field</li>
+      <li><strong>Hours per Week:</strong> Numerical value representing working hours</li>
+      <li><strong>Gender:</strong> Binary category (Male/Female)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h4>Model Performance</h4>
+    <p>The model achieves approximately 85% accuracy on the test set. This is a simplified version for demonstration
+      purposes.</p>
+  </div>
+</section>
+
+<section class="model-usage">
+  <h3>How to Use the Model</h3>
+  <p>To get a prediction:</p>
+  <ol>
+    <li>Navigate to the <a href="{% url 'predict_page' %}">Predict</a> page</li>
+    <li>Enter your demographic information</li>
+    <li>Click "Predict Income" to see the results</li>
+  </ol>
+  <p>The model will classify your input as either "≤$50K" or ">$50K" based on the provided features.</p>
+</section>
+{% endblock content %}
